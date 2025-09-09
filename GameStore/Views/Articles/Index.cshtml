@@ -1,0 +1,14 @@
+﻿@model IEnumerable<GameStore.Models.Article>
+
+<h2>Все статьи</h2>
+<a asp-action="Create" class="btn btn-success">Добавить статью</a>
+
+<ul>
+    @foreach (var article in Model)
+    {
+        <li>
+            <strong>@article.Title</strong> (@article.PublishedAt.ToShortDateString()) <br />
+            @article.Content
+        </li>
+    }
+</ul>

@@ -1,0 +1,71 @@
+﻿@model GameStore.Models.ProductsIndexViewModel
+
+<h2>Товары</h2>
+
+<form method="get" asp-action="Index">
+    <select asp-for="SelectedCategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+        <option value="">Все категории</option>
+    </select>
+
+    <input type="text" name="searchQuery" value="@Model.SearchQuery" placeholder="Поиск по товарам..." />
+
+    <button type="submit" class="btn btn-primary">Фильтровать</button>
+</form>
+
+<form method="post" asp-action="UpdateAllProducts">
+    <input type="hidden" asp-for="SelectedCategoryId" />
+    <input type="hidden" asp-for="SearchQuery" />
+    <input type="hidden" asp-for="CurrentPage" />
+
+    <table class="table">
+        <tr>
+            <th>Название</th>
+            <th>Цена</th>
+            <th>Категория</th>
+        </tr>
+        @for (int i = 0; i < Model.Products.Count; i++)
+        {
+            <tr>
+                <td><input asp-for="Products[i].Name" /></td>
+                <td><input asp-for="Products[i].Price" /></td>
+                <td>
+                    <select asp-for="Products[i].CategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))"></select>
+                </td>
+                <input type="hidden" asp-for="Products[i].Id" />
+            </tr>
+        }
+    </table>
+    <button type="submit" class="btn btn-primary">Сохранить все изменения</button>
+</form>
+
+<h3>Добавить новый товар</h3>
+<form method="post" asp-action="AddProductInline">
+    <input type="hidden" asp-for="SelectedCategoryId" />
+    <input type="hidden" asp-for="SearchQuery" />
+    <input type="hidden" asp-for="CurrentPage" />
+
+    <div>
+        <label>Название</label>
+        <input asp-for="NewProduct.Name" />
+    </div>
+    <div>
+        <label>Цена</label>
+        <input asp-for="NewProduct.Price" />
+    </div>
+    <div>
+        <label>Категория</label>
+        <select asp-for="NewProduct.CategoryId" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))"></select>
+    </div>
+    <button type="submit" class="btn btn-success">Добавить</button>
+</form>
+
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-categoryId="@Model.SelectedCategoryId" asp-route-searchQuery="@Model.SearchQuery" asp-route-page="@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>

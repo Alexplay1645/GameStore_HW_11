@@ -1,0 +1,30 @@
+﻿@model GameStore.Models.HomeIndexViewModel
+@await Component.InvokeAsync("TopProducts")
+
+<h2>Последние новости</h2>
+<ul>
+    @foreach (var article in Model.LatestArticles)
+    {
+        <li>
+            <strong>@article.Title</strong> (@article.PublishedAt.ToShortDateString()) <br />
+            @article.Content.Substring(0, Math.Min(100, article.Content.Length))...
+        </li>
+    }
+</ul>
+
+<h2>Новые товары</h2>
+<table class="table">
+    <tr>
+        <th>Название</th>
+        <th>Цена</th>
+        <th>Категория</th>
+    </tr>
+    @foreach (var product in Model.LatestProducts)
+    {
+        <tr>
+            <td>@product.Name</td>
+            <td>@product.Price</td>
+            <td>@product.Category?.Name</td>
+        </tr>
+    }
+</table>
